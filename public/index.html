@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Foydalanuvchilar</title>
+</head>
+<body>
+  <h1>Foydalanuvchilar ro'yxati</h1>
+  <div id="users"></div>
+
+  <script>
+    // Userlarni API orqali olib kelish
+    fetch('/api/users') // Bu GET /api/users bo'lishi kerak
+      .then(res => res.json())
+      .then(data => {
+        const container = document.getElementById('users');
+        data.forEach(user => {
+          const el = document.createElement('div');
+          el.innerHTML = `
+            <h3>${user.name} (${user.email})</h3>
+            <p><strong>Yoshi:</strong> ${user.profile?.age}</p>
+            <p><strong>Manzili:</strong> ${user.profile?.address}</p>
+            <p><strong>Telefon:</strong> ${user.profile?.phone}</p>
+            <hr/>
+          `;
+          container.appendChild(el);
+        });
+      })
+      .catch(err => {
+        document.getElementById('users').innerText = 'Xatolik: ' + err.message;
+      });
+  </script>
+</body>
+</html>
